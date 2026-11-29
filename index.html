@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TopUp & Joki Store — All Game Top Up, Pulsa & Kuota, Token Listrik, App Premium, Joki Akun, Gift Skin, Charisma & Starlight." />
+    <meta name="theme-color" content="#f3effb" />
+    <title>TopUp &amp; Joki Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="grad-lavender" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#d9cef4" />
+          <stop offset="1" stop-color="#a991dd" />
+        </linearGradient>
+        <linearGradient id="grad-blue" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#d8f0fc" />
+          <stop offset="1" stop-color="#83c4e7" />
+        </linearGradient>
+        <linearGradient id="grad-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff3c9" />
+          <stop offset="1" stop-color="#f2cb75" />
+        </linearGradient>
+        <linearGradient id="grad-screen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f8ffff" />
+          <stop offset="1" stop-color="#c5eafb" />
+        </linearGradient>
+        <symbol id="icon-sparkle" viewBox="0 0 32 32">
+          <path d="M16 1.5 19.8 12.2 30.5 16l-10.7 3.8L16 30.5l-3.8-10.7L1.5 16l10.7-3.8L16 1.5Z" fill="currentColor" />
+        </symbol>
+        <symbol id="icon-arrow" viewBox="0 0 24 24">
+          <path d="M5 19 19 5M7 5h12v12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+        </symbol>
+        <symbol id="icon-down" viewBox="0 0 24 24">
+          <path d="M12 4v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+        </symbol>
+        <symbol id="icon-headset" viewBox="0 0 64 64">
+          <path d="M10 34v-5a22 22 0 0 1 44 0v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5" />
+          <rect x="7" y="31" width="13" height="20" rx="6" fill="url(#grad-lavender)" />
+          <rect x="44" y="31" width="13" height="20" rx="6" fill="url(#grad-blue)" />
+          <path d="M49 49c-2 7-8 10-17 10h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4" />
+          <circle cx="25" cy="59" r="3" fill="currentColor" />
+        </symbol>
+        <symbol id="icon-chat" viewBox="0 0 64 64">
+          <path d="M11 14h42a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H31L17 61v-9h-6a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6Z" fill="url(#grad-blue)" stroke="#fff" stroke-width="3" />
+          <circle cx="22" cy="33" r="3" fill="#65558b" />
+          <circle cx="32" cy="33" r="3" fill="#65558b" />
+          <circle cx="42" cy="33" r="3" fill="#65558b" />
+        </symbol>
+        <symbol id="icon-gamepad" viewBox="0 0 32 32"><path d="M8 9h16a5 5 0 0 1 4.8 3.6l1.5 6.1a4 4 0 0 1-6.2 4.3L20 20H12l-4.1 3a4 4 0 0 1-6.2-4.3l1.5-6.1A5 5 0 0 1 8 9Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" /><path d="M9 13v5m-2.5-2.5h5m8-1h.1m3 3h.1" stroke="currentColor" stroke-linecap="round" stroke-width="2" /></symbol>
+        <symbol id="icon-mobile" viewBox="0 0 32 32"><rect x="8" y="3" width="16" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 7h8m-8 15h8m-4 3h.1" stroke="currentColor" stroke-linecap="round" stroke-width="2" /></symbol>
+        <symbol id="icon-bolt" viewBox="0 0 32 32"><path d="M18 2 7 18h8l-1 12 11-17h-8l1-11Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" /></symbol>
+        <symbol id="icon-app" viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 9 2 4 4.5.7-3.2 3.1.8 4.5-4.1-2.1-4.1 2.1.8-4.5-3.2-3.1L14 13l2-4Z" fill="currentColor" /></symbol>
+        <symbol id="icon-shield" viewBox="0 0 32 32"><path d="m16 3 11 4v8c0 7-4.5 11-11 14-6.5-3-11-7-11-14V7l11-4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" /><path d="m16 9 2 4 4.5.7-3.2 3.1.8 4.5-4.1-2.1-4.1 2.1.8-4.5-3.2-3.1L14 13l2-4Z" fill="currentColor" /></symbol>
+        <symbol id="icon-gift" viewBox="0 0 32 32"><path d="M4 13h24v16H4zM3 8h26v6H3zM14 8c-7 0-9-5-5-6 3-1 7 3 7 6Zm4 0c7 0 9-5 5-6-3-1-7 3-7 6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" /><path d="M15 9h2v19h-2Z" fill="currentColor" /></symbol>
+        <symbol id="illustration-game" viewBox="0 0 220 180">
+          <path d="M48 49c-15 0-25 12-29 31L10 119c-4 21 14 33 29 22l23-18h96l23 18c15 11 33-1 29-22l-9-39c-4-19-14-31-29-31H48Z" fill="url(#grad-lavender)" stroke="#8f79c7" stroke-width="5" />
+          <path d="M54 76v28M40 90h28" stroke="#fff" stroke-linecap="round" stroke-width="8" />
+          <circle cx="157" cy="82" r="7" fill="#fff3c9" />
+          <circle cx="176" cy="99" r="7" fill="#91d0ee" />
+          <circle cx="151" cy="111" r="5" fill="#f3b2cc" />
+          <path d="M89 73h42M94 85h31" stroke="#f8f5ff" stroke-linecap="round" stroke-width="5" />
+          <path d="m105 31 5-15 5 15 15 5-15 5-5 15-5-15-15-5 15-5Z" fill="url(#grad-gold)" />
+          <path d="m185 40 3-9 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="#fff" />
+        </symbol>
+        <symbol id="illustration-phone" viewBox="0 0 220 180">
+          <rect x="67" y="20" width="88" height="142" rx="23" transform="rotate(8 67 20)" fill="url(#grad-lavender)" stroke="#8f79c7" stroke-width="5" />
+          <rect x="78" y="37" width="65" height="101" rx="12" transform="rotate(8 78 37)" fill="url(#grad-screen)" stroke="#fff" stroke-width="4" />
+          <circle cx="112" cy="149" r="5" fill="#fff" />
+          <path d="M98 73c0-8 11-13 18-4 7-9 18-4 18 4 0 11-18 22-18 22S98 84 98 73Z" fill="#fff" />
+          <path d="M41 88h34M58 71v34" stroke="#94cde8" stroke-linecap="round" stroke-width="7" />
+          <path d="M164 60q20 13 0 26M173 49q34 24 0 48" fill="none" stroke="#87c7e7" stroke-linecap="round" stroke-width="6" />
+          <circle cx="48" cy="48" r="12" fill="url(#grad-gold)" />
+        </symbol>
+        <symbol id="illustration-token" viewBox="0 0 220 180">
+          <path d="M104 22c-24 0-43 19-43 43 0 18 8 29 19 39 7 6 10 14 10 23h29c0-9 3-17 10-23 11-10 19-21 19-39 0-24-20-43-44-43Z" fill="url(#grad-gold)" stroke="#d7ae5d" stroke-width="5" />
+          <path d="M94 126h34v12a9 9 0 0 1-9 9h-16a9 9 0 0 1-9-9v-12Z" fill="url(#grad-lavender)" />
+          <path d="M99 155h24" stroke="#8f79c7" stroke-linecap="round" stroke-width="6" />
+          <path d="m112 45-18 31h17l-7 25 25-37h-18l7-19Z" fill="#fff" />
+          <path d="m48 41 4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11Z" fill="#fff" />
+          <path d="m173 88 4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#a9d8f5" />
+        </symbol>
+        <symbol id="illustration-premium" viewBox="0 0 220 180">
+          <rect x="59" y="42" width="102" height="118" rx="22" fill="url(#grad-lavender)" stroke="#8f79c7" stroke-width="5" />
+          <rect x="73" y="57" width="74" height="83" rx="12" fill="url(#grad-screen)" />
+          <path d="M92 101c0-9 11-14 18-5 7-9 18-4 18 5 0 11-18 22-18 22s-18-11-18-22Z" fill="#fff" />
+          <path d="m110 14 14 18 22 2-16 15 5 22-25-11-25 11 5-22-16-15 22-2 14-18Z" fill="url(#grad-gold)" stroke="#d7ae5d" stroke-width="4" />
+          <circle cx="110" cy="149" r="4" fill="#fff" />
+          <path d="m174 44 4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11Z" fill="#fff" />
+          <circle cx="45" cy="91" r="11" fill="url(#grad-blue)" />
+        </symbol>
+        <symbol id="illustration-shield" viewBox="0 0 220 180">
+          <path d="M110 21 166 43v43c0 39-24 62-56 79-32-17-56-40-56-79V43l56-22Z" fill="url(#grad-blue)" stroke="#7ab6d5" stroke-width="6" />
+          <path d="m110 38 40 16v31c0 27-16 44-40 58-24-14-40-31-40-58V54l40-16Z" fill="url(#grad-lavender)" stroke="#fff" stroke-width="5" />
+          <path d="m110 56 9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3 9-19Z" fill="url(#grad-gold)" />
+          <path d="M88 128h11m7 0h11m7 0h11" stroke="#fff" stroke-linecap="round" stroke-width="5" />
+          <path d="M37 134h39M144 144h39" stroke="#fff" stroke-linecap="round" stroke-width="7" />
+          <circle cx="44" cy="51" r="10" fill="url(#grad-gold)" />
+          <path d="m184 32 4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#fff" />
+        </symbol>
+        <symbol id="illustration-gift" viewBox="0 0 220 180">
+          <path d="M43 76h134v82H43z" fill="url(#grad-lavender)" stroke="#8f79c7" stroke-width="5" />
+          <path d="M33 59h154v31H33z" fill="url(#grad-blue)" stroke="#7ab6d5" stroke-width="5" />
+          <path d="M101 59h18v99h-18z" fill="#fff" />
+          <path d="M109 59c-31-3-39-15-31-27 9-12 30 3 31 27ZM111 59c31-3 39-15 31-27-9-12-30 3-31 27Z" fill="url(#grad-gold)" stroke="#d7ae5d" stroke-width="4" />
+          <path d="m52 27 9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3 9-19Z" fill="#fff" opacity=".8" />
+          <path d="m176 102 7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2 7-15Z" fill="url(#grad-gold)" />
+        </symbol>
+        <symbol id="illustration-cloud" viewBox="0 0 220 120">
+          <path d="M54 95h112c24 0 38-15 38-34 0-18-14-32-32-32-5-18-20-29-39-29-18 0-33 11-39 27-6-5-14-8-23-8-19 0-34 13-38 31C18 51 7 63 7 77c0 11 10 18 23 18h24Z" fill="url(#grad-blue)" stroke="#fff" stroke-width="5" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Navigasi utama">
+        <a class="brand" href="#home" aria-label="TopUp & Joki Store, Home">
+          <span class="brand-mark" aria-hidden="true"><svg><use href="#icon-sparkle"></use></svg></span>
+          <span>TopUp <span class="brand-amp">&amp;</span> Joki<small>STORE</small></span>
+        </a>
+        <div class="nav-links" id="nav-links">
+          <a href="#home">Home</a>
+          <details class="nav-dropdown">
+            <summary>Layanan <svg class="chevron-icon" aria-hidden="true"><use href="#icon-down"></use></svg></summary>
+            <div class="dropdown-menu" id="service-nav"></div>
+          </details>
+          <a href="#kontak">Contact</a>
+        </div>
+        <button class="button nav-whatsapp" type="button" data-contact="customerService">WhatsApp <svg class="button-icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container" id="home" aria-label="Banner TopUp & Joki Store">
+        <div class="banner-frame">
+          <img
+            class="hero-banner"
+            src="assets/topup-joki-banner.jpeg"
+            alt="Banner TopUp & Joki Store dengan karakter gaming, controller, smartphone, dan enam kategori layanan serta Customer Service dan Seller Contact."
+            width="1376"
+            height="768"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="#layanan">Lihat Layanan <svg class="button-icon" aria-hidden="true"><use href="#icon-down"></use></svg></a>
+          <a class="button button-outline" href="#kontak">Contact</a>
+        </div>
+      </section>
+
+      <section class="section container category-section" id="layanan" aria-labelledby="services-title">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">TOPUP &amp; JOKI STORE</span>
+            <h1 id="services-title">Layanan</h1>
+          </div>
+          <p>Pilih kategori untuk melihat katalog layanan.</p>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </section>
+
+      <section class="section catalog-section" id="catalog" aria-labelledby="catalog-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">KATALOG DIGITAL</span>
+              <h2 id="catalog-title">Pilih produk</h2>
+            </div>
+            <p id="catalog-description">Pilih kategori untuk melihat produk yang tersedia.</p>
+          </div>
+          <div class="catalog-filters" id="catalog-filters" role="group" aria-label="Filter kategori produk"></div>
+          <div class="product-grid" id="product-grid"></div>
+        </div>
+      </section>
+
+      <section class="section why-section" aria-labelledby="why-title">
+        <div class="container">
+          <div class="why-heading">
+            <span class="eyebrow">TOPUP &amp; JOKI STORE</span>
+            <h2 id="why-title">Enam kategori. Satu toko.</h2>
+            <p>Semua pilihan layanan TopUp &amp; Joki Store tersusun di sini.</p>
+          </div>
+          <div class="why-points">
+            <div><span class="point-number">01</span><span><strong>Game &amp; aplikasi</strong><small>All Game Top Up · App Premium</small></span></div>
+            <div><span class="point-number">02</span><span><strong>Kebutuhan digital</strong><small>Pulsa &amp; Kuota · Token Listrik</small></span></div>
+            <div><span class="point-number">03</span><span><strong>Joki &amp; gift</strong><small>Joki Akun · Gift Skin, Charisma &amp; Starlight</small></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section order-section" aria-labelledby="order-title">
+        <div class="container order-layout">
+          <div class="order-heading">
+            <span class="eyebrow">CARA PEMESANAN</span>
+            <h2 id="order-title">Dari pilih layanan sampai chat.</h2>
+            <p>Pilih produk yang tersedia atau tanyakan pilihan produk melalui Customer Service.</p>
+            <a class="text-button order-link" href="#kontak">Hubungi Customer Service <svg class="button-icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+          </div>
+          <ol class="order-steps">
+            <li><span class="step-index">01</span><span><strong>Pilih kategori</strong><small>Pilih salah satu kategori layanan.</small></span><svg aria-hidden="true"><use href="#icon-arrow"></use></svg></li>
+            <li><span class="step-index">02</span><span><strong>Pilih produk</strong><small>Pilih produk dan nominal jika tersedia.</small></span><svg aria-hidden="true"><use href="#icon-arrow"></use></svg></li>
+            <li><span class="step-index">03</span><span><strong>Kirim pesanan</strong><small>Lanjutkan pemesanan melalui WhatsApp.</small></span><svg aria-hidden="true"><use href="#icon-arrow"></use></svg></li>
+            <li><span class="step-index">04</span><span><strong>Konfirmasi detail</strong><small>Pastikan detail pesanan dengan Customer Service.</small></span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="kontak" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="contact-panel">
+            <div class="contact-copy">
+              <span class="eyebrow">CUSTOMER SERVICE &amp; SELLER</span>
+              <h2 id="contact-title">Butuh bantuan?</h2>
+              <p>Pilih kontak yang ingin dihubungi.</p>
+            </div>
+            <div class="contact-actions">
+              <div class="contact-action">
+                <span><svg aria-hidden="true"><use href="#icon-headset"></use></svg><strong>Customer Service</strong></span>
+                <button class="button" type="button" data-contact="customerService">WhatsApp CS <svg class="button-icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+              </div>
+              <div class="contact-action">
+                <span><svg aria-hidden="true"><use href="#icon-chat"></use></svg><strong>Seller Contact</strong></span>
+                <button class="button button-outline" type="button" data-contact="seller">WhatsApp Seller <svg class="button-icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <a class="brand footer-brand" href="#home">
+          <span class="brand-mark" aria-hidden="true"><svg><use href="#icon-sparkle"></use></svg></span>
+          <span>TopUp <span class="brand-amp">&amp;</span> Joki<small>STORE</small></span>
+        </a>
+        <nav class="footer-services" id="footer-services" aria-label="Navigasi kategori layanan"></nav>
+        <div class="footer-contacts">
+          <a href="#kontak">Customer Service</a>
+          <a href="#kontak">Seller Contact</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© <span id="current-year"></span> TopUp &amp; Joki Store</span>
+      </div>
+    </footer>
+
+    <dialog class="order-dialog" id="order-dialog" aria-labelledby="dialog-title">
+      <form method="dialog" class="dialog-close-form">
+        <button class="dialog-close" aria-label="Tutup">×</button>
+      </form>
+      <span class="eyebrow">TOPUP &amp; JOKI STORE</span>
+      <h2 id="dialog-title">Pesan melalui WhatsApp</h2>
+      <p class="dialog-product" id="dialog-product"></p>
+      <div id="variant-control"></div>
+      <p class="dialog-price" id="dialog-price"></p>
+      <button class="button dialog-submit" id="send-order" type="button">Lanjut ke WhatsApp <span aria-hidden="true">↗</span></button>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
