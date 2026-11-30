@@ -89,6 +89,27 @@ function renderNavigation() {
   footerServices.innerHTML = links;
 }
 
+function renderSocialLinks() {
+  document.querySelectorAll("[data-social]").forEach((link) => {
+    const type = link.dataset.social;
+    const target = type === "whatsapp"
+      ? STORE_CONFIG.whatsapp.url
+      : STORE_CONFIG[type].url;
+    link.href = target;
+  });
+
+  document.querySelector('[data-social-label="whatsapp"]').textContent = STORE_CONFIG.whatsapp.display;
+  document.querySelector('[data-social-label="instagram"]').textContent = STORE_CONFIG.instagram.username;
+  document.querySelector('[data-social-label="tiktok"]').textContent = STORE_CONFIG.tiktok.username;
+
+  document.querySelector('[data-footer-social="whatsapp"]').textContent = `WhatsApp · ${STORE_CONFIG.whatsapp.display}`;
+  document.querySelector('[data-footer-social="instagram"]').textContent = `Instagram · ${STORE_CONFIG.instagram.username}`;
+  document.querySelector('[data-footer-social="tiktok"]').textContent = `TikTok · ${STORE_CONFIG.tiktok.username}`;
+
+  document.querySelector('[aria-label="Instagram"]').setAttribute("aria-label", `Instagram ${STORE_CONFIG.instagram.username}`);
+  document.querySelector('[aria-label="TikTok"]').setAttribute("aria-label", `TikTok ${STORE_CONFIG.tiktok.username}`);
+}
+
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("visible");
@@ -102,17 +123,10 @@ function makeWhatsAppUrl(number, message) {
 }
 
 function contactWhatsApp(type, categoryName = "") {
-  const number = STORE_CONFIG.whatsapp[type];
   const message = categoryName
     ? `Halo Customer Service, saya ingin bertanya tentang ${categoryName}.`
-    : type === "seller"
-      ? "Halo Seller, saya ingin menghubungi Anda."
-      : "Halo Customer Service, saya ingin menghubungi Anda.";
-  const url = makeWhatsAppUrl(number, message);
-  if (!url) {
-    showToast(`Nomor WhatsApp ${type === "seller" ? "Seller" : "Customer Service"} belum diatur di data.js.`);
-    return;
-  }
+    : "Halo Customer Service, saya ingin menghubungi Anda.";
+  const url = `${STORE_CONFIG.whatsapp.url}?text=${encodeURIComponent(message)}`;
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
@@ -150,12 +164,7 @@ function sendOrder() {
     "",
     "Mohon informasi lebih lanjut. Terima kasih.",
   ].join("\n");
-  const url = makeWhatsAppUrl(STORE_CONFIG.whatsapp.customerService, message);
-  if (!url) {
-    orderDialog.close();
-    showToast("Nomor WhatsApp Customer Service belum diatur di data.js.");
-    return;
-  }
+  const url = `${STORE_CONFIG.whatsapp.url}?text=${encodeURIComponent(message)}`;
   window.open(url, "_blank", "noopener,noreferrer");
   orderDialog.close();
 }
@@ -228,6 +237,7 @@ function observeReveals() {
 }
 
 renderNavigation();
+renderSocialLinks();
 renderCategories();
 renderFilters();
 renderProductCatalog();

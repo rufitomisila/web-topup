@@ -40,6 +40,10 @@ button { color: inherit; }
 .dropdown-menu a { padding: 9px 10px; border-radius: 9px; font-size: 12px; }
 .dropdown-menu a:hover { background: var(--soft-lavender); color: var(--purple-dark); }
 .nav-whatsapp { justify-self: end; min-height: 39px !important; padding: 8px 14px !important; border-radius: 11px !important; font-size: 12px !important; }
+.nav-actions { display: flex; align-items: center; justify-self: end; gap: 7px; }
+.nav-social { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 10px; color: #806bb5; background: white; }
+.nav-social svg { width: 17px; height: 17px; }
+.nav-social:hover { border-color: #d3c7ea; background: var(--soft-lavender); }
 .menu-toggle { display: none; width: 40px; height: 40px; padding: 9px; border: 0; border-radius: 11px; background: var(--soft-lavender); cursor: pointer; }
 .menu-toggle span { display: block; width: 20px; height: 2px; margin: 4px auto; border-radius: 3px; background: var(--ink); }
 
@@ -137,6 +141,7 @@ button { color: inherit; }
 .contact-action > span { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; }
 .contact-action > span svg { width: 22px; height: 22px; color: #8975bf; }
 .contact-action strong { font-weight: 900; }
+.contact-action small { display: block; margin-top: 1px; color: var(--muted); font-size: 10px; }
 .contact-action .button { min-height: 36px; padding: 7px 11px; font-size: 10px; }
 
 .site-footer { background: #393052; color: white; }
@@ -184,7 +189,10 @@ button { color: inherit; }
   .nav-dropdown { padding: 9px 0; }
   .dropdown-menu { position: static; min-width: 0; margin-top: 5px; padding: 4px 0 0 9px; border: 0; box-shadow: none; }
   .menu-toggle { display: block; order: 3; width: 37px; height: 37px; flex: 0 0 auto; }
-  .nav-whatsapp { min-height: 36px !important; margin-left: auto; padding: 7px 10px !important; font-size: 10px !important; }
+  .nav-actions { margin-left: auto; }
+  .nav-social { width: 34px; height: 34px; }
+  .nav-social svg { width: 16px; height: 16px; }
+  .nav-whatsapp { min-height: 36px !important; padding: 7px 9px !important; font-size: 10px !important; }
   .hero { padding-top: 14px; }
   .banner-frame { border-radius: 14px; }
   .hero-actions { padding-top: 12px; }
