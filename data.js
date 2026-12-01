@@ -1,5 +1,6 @@
 // Informasi toko dan katalog terpusat.
-// Produk memakai bentuk: { id, category, name, description, image, price, variants: [{ name, price }] }.
+// Produk: { id, category, name, description, image, price, variants: [{ name, price }], orderFields: [{ id, label, placeholder, required }] }.
+// Isi products hanya dengan data resmi; orderFields hanya untuk informasi yang dibutuhkan produk (type: text, tel, atau email).
 const STORE_CONFIG = {
   storeName: "TopUp & Joki Store",
   whatsapp: {
@@ -27,6 +28,8 @@ const STORE_CONFIG = {
     { id: "jasbug", name: "Jasbug", description: "Layanan Jasbug.", icon: "shield" },
     { id: "kenon", name: "Jasa Kenon/Unban", description: "Layanan bantuan kenon atau unban sesuai ketentuan.", icon: "shield" },
     { id: "jokspin", name: "Jokspin ML", description: "Layanan jokspin Mobile Legends.", icon: "gamepad" },
+    { id: "jokspin", name: "Getcontact", description: "Layanan Getcontact.", icon: "app" },
+    { id: "jokspin", name: "Nokos", description: "Nomor kosong siap digunakan.", icon: "gift" },
   ],
   products: [],
 };

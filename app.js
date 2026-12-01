@@ -5,10 +5,10 @@ const catalogDescription = document.querySelector("#catalog-description");
 const serviceNav = document.querySelector("#service-nav");
 const footerServices = document.querySelector("#footer-services");
 const orderDialog = document.querySelector("#order-dialog");
-const toast = document.querySelector("#toast");
+const checkoutForm = document.querySelector("#checkout-form");
+const orderDetails = document.querySelector("#order-details");
 let activeCategory = "all";
 let selectedProduct = null;
-let toastTimer;
 
 function categoryLink(category) {
   return `<a href="#catalog" data-category-link="${category.id}">${category.name}</a>`;
@@ -39,6 +39,7 @@ function renderFilters() {
 }
 
 function renderProduct(product) {
+  const price = orderCheckout.formatPrice(product.price);
   return `
     <article class="product-card reveal-item">
       <div class="product-visual">
@@ -51,8 +52,8 @@ function renderProduct(product) {
         <h3>${product.name}</h3>
         <p class="product-description">${product.description || ""}</p>
         <div class="product-footer">
-          <p class="product-price">${product.price || "Harga belum diisi"}</p>
-          <button class="button product-order" type="button" data-order="${product.id}">Pesan <svg class="button-icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+          <p class="product-price">${price}</p>
+          <button class="button product-order" type="button" data-order="${product.id}">Pesan Sekarang <svg class="button-icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
         </div>
       </div>
     </article>
@@ -76,9 +77,9 @@ function renderProductCatalog() {
         <div>
           <span class="eyebrow">${category ? category.name.toUpperCase() : "KATALOG"}</span>
           <h3>Produk belum tersedia</h3>
-          <p>${category ? "Tanyakan pilihan yang tersedia kepada Customer Service." : "Pilih kategori atau tanyakan pilihan produk kepada Customer Service."}</p>
+          <p>${category ? "Produk untuk kategori ini belum ditambahkan." : "Pilih kategori untuk melihat produk yang tersedia."}</p>
         </div>
-        <button class="button button-outline" type="button" data-catalog-contact="${category ? category.id : ""}">Hubungi Customer Service <svg class="button-icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+        <a class="button button-outline" href="#layanan">Pilih Layanan <svg class="button-icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
       </div>`;
   observeReveals();
 }
@@ -89,84 +90,60 @@ function renderNavigation() {
   footerServices.innerHTML = links;
 }
 
-function renderSocialLinks() {
-  document.querySelectorAll("[data-social]").forEach((link) => {
-    const type = link.dataset.social;
-    const target = type === "whatsapp"
-      ? STORE_CONFIG.whatsapp.url
-      : STORE_CONFIG[type].url;
-    link.href = target;
-  });
-
-  document.querySelector('[data-social-label="whatsapp"]').textContent = STORE_CONFIG.whatsapp.display;
-  document.querySelector('[data-social-label="instagram"]').textContent = STORE_CONFIG.instagram.username;
-  document.querySelector('[data-social-label="tiktok"]').textContent = STORE_CONFIG.tiktok.username;
-
-  document.querySelector('[data-footer-social="whatsapp"]').textContent = `WhatsApp · ${STORE_CONFIG.whatsapp.display}`;
-  document.querySelector('[data-footer-social="instagram"]').textContent = `Instagram · ${STORE_CONFIG.instagram.username}`;
-  document.querySelector('[data-footer-social="tiktok"]').textContent = `TikTok · ${STORE_CONFIG.tiktok.username}`;
-
-  document.querySelector('[aria-label="Instagram"]').setAttribute("aria-label", `Instagram ${STORE_CONFIG.instagram.username}`);
-  document.querySelector('[aria-label="TikTok"]').setAttribute("aria-label", `TikTok ${STORE_CONFIG.tiktok.username}`);
-}
-
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("visible");
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 3500);
-}
-
-function makeWhatsAppUrl(number, message) {
-  const cleanNumber = number.replace(/\D/g, "");
-  return cleanNumber ? `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}` : null;
-}
-
-function contactWhatsApp(type, categoryName = "") {
-  const message = categoryName
-    ? `Halo Customer Service, saya ingin bertanya tentang ${categoryName}.`
-    : "Halo Customer Service, saya ingin menghubungi Anda.";
-  const url = `${STORE_CONFIG.whatsapp.url}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-
 function openOrderDialog(productId) {
   selectedProduct = STORE_CONFIG.products.find((product) => product.id === productId);
   if (!selectedProduct) return;
   const category = STORE_CONFIG.categories.find((item) => item.id === selectedProduct.category);
   const variants = Array.isArray(selectedProduct.variants) ? selectedProduct.variants : [];
+  checkoutForm.reset();
   document.querySelector("#dialog-product").textContent = `${category.name} — ${selectedProduct.name}`;
   const variantControl = document.querySelector("#variant-control");
   variantControl.innerHTML = variants.length
-    ? `<label for="order-variant">Pilih nominal atau paket</label>
-       <select id="order-variant">${variants.map((variant, index) => `<option value="${index}">${variant.name}${variant.price ? ` — ${variant.price}` : ""}</option>`).join("")}</select>`
-    : '<label for="order-variant">Nominal atau paket</label><input id="order-variant" type="text" placeholder="Isi sesuai pilihan Anda" />';
-  document.querySelector("#dialog-price").textContent = selectedProduct.price || "Harga belum diisi";
+    ? `<div class="checkout-field">
+         <label for="order-variant">Pilih nominal atau varian</label>
+         <select id="order-variant" name="variant" required>
+           <option value="" selected disabled>Pilih salah satu</option>
+           ${variants.map((variant, index) => `<option value="${index}">${variant.name}${orderCheckout.hasPrice(variant.price) ? ` — ${orderCheckout.formatPrice(variant.price)}` : ""}</option>`).join("")}
+         </select>
+       </div>`
+    : `<div class="checkout-field">
+         <label for="order-variant">Nominal atau varian</label>
+         <input id="order-variant" name="variant" type="text" placeholder="Isi nominal atau varian" required />
+       </div>`;
+  const orderFields = Array.isArray(selectedProduct.orderFields) ? selectedProduct.orderFields : [];
+  orderDetails.replaceChildren(...orderFields.map((field, index) => {
+    const wrapper = document.createElement("div");
+    const controlId = `order-detail-${index}`;
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    wrapper.className = "checkout-field";
+    label.htmlFor = controlId;
+    label.textContent = field.label;
+    input.id = controlId;
+    input.name = `detail-${index}`;
+    input.type = ["tel", "email"].includes(field.type) ? field.type : "text";
+    input.placeholder = field.placeholder || "";
+    input.required = Boolean(field.required);
+    wrapper.append(label, input);
+    return wrapper;
+  }));
+  updateDialogPrice();
   orderDialog.showModal();
   document.querySelector("#order-variant").focus();
 }
 
-function sendOrder() {
+function updateDialogPrice() {
   if (!selectedProduct) return;
-  const category = STORE_CONFIG.categories.find((item) => item.id === selectedProduct.category);
   const variants = Array.isArray(selectedProduct.variants) ? selectedProduct.variants : [];
   const variantControl = document.querySelector("#order-variant");
-  const selectedVariant = variants.length ? variants[Number(variantControl.value)] : null;
-  const variantName = selectedVariant ? selectedVariant.name : variantControl.value.trim();
-  const price = selectedVariant?.price || selectedProduct.price || "Belum dicantumkan";
-  const message = [
-    "Halo Customer Service, saya ingin memesan:",
-    "",
-    `Kategori: ${category.name}`,
-    `Produk: ${selectedProduct.name}`,
-    `Nominal / paket: ${variantName || "Belum ditentukan"}`,
-    `Harga: ${price}`,
-    "",
-    "Mohon informasi lebih lanjut. Terima kasih.",
-  ].join("\n");
-  const url = `${STORE_CONFIG.whatsapp.url}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
-  orderDialog.close();
+  const selectedVariant = variants.length && variantControl.value !== ""
+    ? variants[Number(variantControl.value)]
+    : null;
+  const hasVariantPrices = variants.some((variant) => orderCheckout.hasPrice(variant.price));
+  const priceText = !selectedVariant && hasVariantPrices && !orderCheckout.hasPrice(selectedProduct.price)
+    ? "Pilih varian untuk melihat harga"
+    : orderCheckout.formatPrice(orderCheckout.getPrice(selectedProduct, selectedVariant));
+  document.querySelector("#dialog-price").textContent = priceText;
 }
 
 document.addEventListener("click", (event) => {
@@ -186,21 +163,35 @@ document.addEventListener("click", (event) => {
     return;
   }
 
-  const catalogContact = event.target.closest("[data-catalog-contact]");
-  if (catalogContact) {
-    const category = STORE_CONFIG.categories.find((item) => item.id === catalogContact.dataset.catalogContact);
-    contactWhatsApp("customerService", category?.name || "");
-    return;
-  }
-
   const orderButton = event.target.closest("[data-order]");
   if (orderButton) openOrderDialog(orderButton.dataset.order);
 });
 
-document.querySelectorAll("[data-contact]").forEach((button) => {
-  button.addEventListener("click", () => contactWhatsApp(button.dataset.contact));
+document.querySelector("#variant-control").addEventListener("change", updateDialogPrice);
+checkoutForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!selectedProduct || !checkoutForm.reportValidity()) return;
+
+  const category = STORE_CONFIG.categories.find((item) => item.id === selectedProduct.category);
+  const variants = Array.isArray(selectedProduct.variants) ? selectedProduct.variants : [];
+  const variantControl = document.querySelector("#order-variant");
+  const selectedVariant = variants.length ? variants[Number(variantControl.value)] : null;
+  const formData = new FormData(checkoutForm);
+  const details = (Array.isArray(selectedProduct.orderFields) ? selectedProduct.orderFields : [])
+    .map((field, index) => ({ label: field.label, value: String(formData.get(`detail-${index}`) || "").trim() }))
+    .filter((field) => field.value);
+
+  orderCheckout.openWhatsApp({
+    customerName: String(formData.get("customerName")).trim(),
+    product: selectedProduct,
+    category,
+    variant: selectedVariant?.name || String(formData.get("variant")).trim(),
+    details,
+    price: orderCheckout.getPrice(selectedProduct, selectedVariant),
+    notes: String(formData.get("notes") || "").trim(),
+  });
+  orderDialog.close();
 });
-document.querySelector("#send-order").addEventListener("click", sendOrder);
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 
 const menuToggle = document.querySelector(".menu-toggle");
@@ -237,7 +228,6 @@ function observeReveals() {
 }
 
 renderNavigation();
-renderSocialLinks();
 renderCategories();
 renderFilters();
 renderProductCatalog();
